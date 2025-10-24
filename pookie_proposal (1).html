@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>For My Cheesecake — A Love Letter</title>
+  <style>
+    :root{
+      --bg:#fff0f6;
+      --card:#fff;
+      --accent:#ff6fa3;
+      --accent-2:#ffb6d5;
+      --text:#3b2b2b;
+      --muted:#8a5b6c;
+      --glass: rgba(255,255,255,0.7);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family: 'Segoe UI', Roboto, system-ui, -apple-system, 'Helvetica Neue', Arial; background:linear-gradient(180deg,var(--bg),#ffeef6);color:var(--text)}
+    .wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+
+    .card{
+      width:100%;max-width:820px;background:var(--card);border-radius:20px;box-shadow:0 10px 30px rgba(0,0,0,0.08);overflow:hidden;display:grid;grid-template-columns:1fr 420px;min-height:560px;
+    }
+
+    .left{padding:36px 40px;background:linear-gradient(180deg, rgba(255,255,255,0.85), rgba(255,247,251,0.9));}
+    .title{font-size:22px;font-weight:700;color:var(--accent);margin:0 0 8px}
+    .subtitle{font-size:13px;color:var(--muted);margin:0 0 24px}
+
+    .letter{font-size:18px;line-height:1.6;color:var(--text);max-height:360px;overflow:hidden}
+    .typing{white-space:pre-wrap;word-break:break-word}
+    .meta{margin-top:18px;font-size:14px;color:var(--muted)}
+
+    .controls{display:flex;gap:12px;margin-top:22px}
+    .btn{padding:10px 14px;border-radius:12px;border:0;cursor:pointer;font-weight:600}
+    .btn-soft{background:transparent;border:1px solid var(--accent-2);color:var(--accent);}
+    .btn-primary{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:white;box-shadow:0 6px 18px rgba(255,111,149,0.25)}
+
+    .right{background:linear-gradient(180deg,#fff0f6,#fff6fb);padding:28px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}
+    .heart{width:220px;height:220px;border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative}
+    .heart::before{content:'';position:absolute;width:160px;height:160px;background:radial-gradient(circle at 30% 30%, #fff, transparent 40%),linear-gradient(180deg,var(--accent),var(--accent-2));border-radius:50%;filter:blur(14px);opacity:0.9}
+    .cheesecake{font-size:36px;font-weight:800;color:white;text-shadow:0 3px 10px rgba(0,0,0,0.12);z-index:2}
+
+    .photo{width:88px;height:88px;border-radius:14px;background:linear-gradient(180deg,#fff,#ffeef6);display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--accent);box-shadow:0 6px 24px rgba(255,111,149,0.12)}
+
+    .final-cta{margin-top:10px}
+    .accept{font-size:18px;padding:12px 18px;border-radius:14px}
+
+    .overlay{position:fixed;inset:0;background:rgba(11,6,8,0.45);display:none;align-items:center;justify-content:center}
+    .modal{width:92%;max-width:520px;background:linear-gradient(180deg,#fff,#fff7fb);padding:26px;border-radius:16px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,0.20)}
+    .modal h2{margin:6px 0 8px;color:var(--accent)}
+    .modal p{color:var(--muted);margin:12px 0 18px}
+    .modal .ok{padding:12px 18px;border-radius:12px;border:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));color:white;font-weight:700}
+
+    canvas.confetti{position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none}
+
+    @media (max-width:880px){.card{grid-template-columns:1fr;min-height:760px}.right{order:-1;padding-top:18px}.left{padding:22px}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card" role="main" aria-labelledby="mainTitle">
+      <section class="left">
+        <h1 id="mainTitle" class="title">For my Cheesecake — a small secret</h1>
+        <div class="subtitle">Please read slowly. Each line is a little piece of my heart.</div>
+
+        <div class="letter" id="letter">
+          <div class="typing" id="typing"></div>
+        </div>
+
+        <div class="meta">With all my love, <strong>— Salman</strong></div>
+
+        <div class="controls" aria-hidden="false">
+          <button class="btn btn-soft" id="rewind">Rewind</button>
+          <button class="btn btn-primary" id="skip">Reveal Faster</button>
+        </div>
+      </section>
+
+      <aside class="right" aria-labelledby="visualTitle">
+        <div class="heart" aria-hidden="false">
+          <div class="cheesecake">Cheesecake ♥</div>
+        </div>
+
+        <div class="photo">US</div>
+        <div style="text-align:center;max-width:240px">
+          <div style="font-weight:700;color:var(--accent);font-size:16px">Will you be my Cheesecake?</div>
+          <div style="color:var(--muted);font-size:13px;margin-top:6px">A small question, for a big forever.</div>
+        </div>
+
+        <div class="final-cta">
+          <button id="yes" class="btn accept btn-primary">Yes, my Cheesecake!</button>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <div class="overlay" id="overlay" role="dialog" aria-modal="true">
+    <div class="modal" id="modal">
+      <div style="font-size:48px">💍</div>
+      <h2>She said yes!</h2>
+      <p>Thank you for trusting these words. Hold this moment gently — it is yours.</p>
+      <button class="ok" id="closeModal">Open hug</button>
+    </div>
+  </div>
+
+  <canvas class="confetti" id="confettiCanvas"></canvas>
+
+  <script>
+    const LINES = [
+      "Hii Cheesecake,",
+      "Do you remember the first day you texted me about someone?",
+      "I did not realize it then, but that moment became one of the most precious days of my life.",
+      "Thank you for choosing to talk to me that day.",
+      "We talked for hours about everything and nothing, yet every second felt special.",
+      "I kept thinking, how could anyone ever overlook a heart as soft and kind as yours?",
+      "You deserve to be loved loudly.",
+      "I still smile when I think about our silly jokes and the way you made even the quietest moments feel alive.",
+      "My memory finally did something right because it kept every moment with you safe.",
+      "You turned ordinary conversations into the best parts of my day.",
+      "You turned a random chat into the beginning of something beautiful."
+    ];
+
+    const typingEl = document.getElementById('typing');
+    let lineIndex = 0; let charIndex = 0; let speed = 30; let running = true;
+
+    function typeStep(){
+      if(!running) return;
+      if(lineIndex >= LINES.length) return;
+      const line = LINES[lineIndex];
+      if(charIndex <= line.length){
+        typingEl.textContent = LINES.slice(0,lineIndex).join('\n') + (line.slice(0,charIndex));
+        charIndex++;
+        setTimeout(typeStep, speed);
+      } else {
+        lineIndex++; charIndex = 0;
+        setTimeout(typeStep, 450);
+      }
+    }
+    typeStep();
+
+    document.getElementById('skip').addEventListener('click', ()=>{ running = false; typingEl.textContent = LINES.join('\n'); });
+    document.getElementById('rewind').addEventListener('click', ()=>{ running = false; lineIndex = 0; charIndex = 0; typingEl.textContent = ''; setTimeout(()=>{ running = true; typeStep(); },200); });
+
+    const overlay = document.getElementById('overlay');
+    const modal = document.getElementById('modal');
+    const yes = document.getElementById('yes');
+    const closeModal = document.getElementById('closeModal');
+
+    yes.addEventListener('click', ()=>{
+      overlay.style.display = 'flex';
+      startConfetti();
+    });
+    closeModal.addEventListener('click', ()=>{ overlay.style.display='none'; stopConfetti(); });
+
+    const canvas = document.getElementById('confettiCanvas');
+    const ctx = canvas.getContext('2d');
+    let W = canvas.width = innerWidth; let H = canvas.height = innerHeight;
+    window.addEventListener('resize', ()=>{ W = canvas.width = innerWidth; H = canvas.height = innerHeight; });
+
+    let confettiActive = false; let confettiPieces = [];
+    function rand(min,max){ return Math.random()*(max-min)+min }
+    function createConfetti(){
+      const count = 120;
+      confettiPieces = [];
+      for(let i=0;i<count;i++){
+        confettiPieces.push({
+          x: rand(0,W), y: rand(-H,0), r: rand(6,12), d: rand(10,30), tilt: rand(-0.5,0.5), color: `rgba(255,${Math.floor(rand(170,230))},${Math.floor(rand(190,240))},1)`
+        });
+      }
+    }
+    function drawConfetti(){
+      ctx.clearRect(0,0,W,H);
+      confettiPieces.forEach(p=>{
+        ctx.beginPath();
+        ctx.ellipse(p.x, p.y, p.r, p.r*0.6, p.tilt, 0, Math.PI*2);
+        ctx.fillStyle = p.color; ctx.fill();
+        p.y += Math.cos(p.d) + 2 + p.r/8; p.x += Math.sin(p.d);
+        p.tilt += 0.03;
+        if(p.y > H + 20){ p.y = rand(-40,0); p.x = rand(0,W); }
+      });
+      if(confettiActive) requestAnimationFrame(drawConfetti);
+    }
+    function startConfetti(){ confettiActive = true; createConfetti(); drawConfetti(); }
+    function stopConfetti(){ confettiActive = false; setTimeout(()=>{ ctx.clearRect(0,0,W,H); },400); }
+
+    yes.addEventListener('keyup', (e)=>{ if(e.key === 'Enter') yes.click(); });
+  </script>
+</body>
+</html>
